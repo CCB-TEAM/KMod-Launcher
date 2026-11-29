@@ -15,7 +15,7 @@ KARDS 的 [KMod 加载器](https://github.com/CCB-TEAM/KMod-Loader-Windows)安�
 
 ## 发布自己的模组
 
-给模组仓库加上主题 `kmod-mod`，发一个带 `.kmod` 文件的 Release，约三小时内会出现在“发现”页。说明见 [kmod-index](https://github.com/CCB-TEAM/kmod-index)。
+给模组仓库加上主题 `kmod-mod`，发一个带 `.kmod` 文件的 Release，约半小时内会出现在“发现”页。说明见 [kmod-index](https://github.com/CCB-TEAM/kmod-index)。
 
 ## 开发
 
