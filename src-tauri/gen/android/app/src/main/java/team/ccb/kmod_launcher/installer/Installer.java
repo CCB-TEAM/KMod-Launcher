@@ -155,7 +155,9 @@ public final class Installer {
                 for (String n : new String[]{"libkmod.so", "libkmodcore.so"}) libs.put(n, readAsset(c, "loader/" + flavor + "/" + n));
                 File outDir = media.length > 0 && media[0] != null ? media[0] : c.getCacheDir();   // large: keep it on shared storage
                 File out = new File(outDir, pkgName + "-kmod.apk");
-                Injector.run(new File(path), out, libs, keys, new File(c.getCacheDir(), "work"), new Injector.Progress() {
+                byte[] console = null;                                            // dev flavor: the in-game console window
+                try { console = readAsset(c, "loader/" + flavor + "/overlay.dex"); } catch (Exception none) { }
+                Injector.run(new File(path), out, libs, console, keys, new File(c.getCacheDir(), "work"), new Injector.Progress() {
                     public void step(String t) { set("working", t, ""); }
                 });
                 output = out;

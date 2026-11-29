@@ -28,7 +28,7 @@ pnpm tauri dev
 
 - Windows 程序：`pnpm tauri build --no-bundle`
 - Android 安装包：`./scripts/build-android.ps1`（正式版加 `-Release`，需要 Android SDK/NDK 和本地签名密钥）
-- 安装器内置的加载器库在 `src-tauri/gen/android/app/src/main/assets/loader/`
+- 安装器内置的加载器库在 `src-tauri/gen/android/app/src/main/assets/loader/`（`dev/overlay.dex` 是开发版的游戏内控制台 `kmod.Overlay`，由 KMod-Loader-Android 的 `build.ps1 -Flavor dev` 编译到 `overlay/out/classes2.dex`）
 
 ## 许可证
 

@@ -10,8 +10,8 @@ import java.util.regex.Pattern;
 final class Injector {
     interface Progress { void step(String text); }
 
-    /** libs: file name inside lib/arm64-v8a/ -> bytes */
-    static void run(File inApk, File outApk, Map<String, byte[]> libs, Keys keys, File workDir, Progress p) throws Exception {
+    /** libs: file name inside lib/arm64-v8a/ -> bytes. extraDex: an extra classes*.dex to add (the dev console, kmod.Overlay), or null. */
+    static void run(File inApk, File outApk, Map<String, byte[]> libs, byte[] extraDex, Keys keys, File workDir, Progress p) throws Exception {
         p.step("检查 APK");
         Inspect.Report rep = Inspect.analyze(inApk, false);
         if (!rep.ok) throw new IOException(rep.errors.get(0));
@@ -36,6 +36,13 @@ final class Injector {
                         w.copy(z, e);
                     }
                     for (Map.Entry<String, byte[]> l : libs.entrySet()) w.add("lib/arm64-v8a/" + l.getKey(), l.getValue(), false);
+                    if (extraDex != null) {
+                        // the next free name: Android loads classes.dex, classes2.dex, … up to the first gap
+                        int n = 2;
+                        while (z.find("classes" + n + ".dex") != null) n++;
+                        p.step("加入控制台（classes" + n + ".dex）");
+                        w.add("classes" + n + ".dex", extraDex, true);
+                    }
                 }
             }
             p.step("签名（这一步要读写整个 APK，需要一两分钟）");
